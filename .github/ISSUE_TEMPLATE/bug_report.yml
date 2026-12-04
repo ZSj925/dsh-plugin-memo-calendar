@@ -1,0 +1,75 @@
+name: Bug report / 问题反馈
+description: The memo calendar panel does not behave as expected.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索现有 issue，并确认插件已在 **设置 → 插件** 中启用、Web UI 已刷新。
+        **请勿粘贴真实的备忘录内容或个人信息**，需要时请用占位文本。
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH version
+      description: DeepSeek Harness 桌面端或 Web GUI 的版本。
+      placeholder: '0.2.2-rc.1'
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: 在「设置 → 插件」或 `package.json` 中看到的版本。
+      placeholder: '1.0.0'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other (please describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / 发生了什么
+      description: 实际看到的现象，越具体越好。
+      placeholder: 打开面板后…… / 拖动备忘录到另一天时……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / 期望行为
+      placeholder: 我期望…… / I expected...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. 打开侧边栏的日历面板
+        2. 在某一天添加一条备忘录
+        3. ……
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs / 截图或日志
+      description: 可附控制台错误、截图或录屏。请先确认其中不含私人信息。
+    validations:
+      required: false

@@ -4,3 +4,9 @@ dist/
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Editors and local tooling
+.idea/
+.vscode/
+coverage/
+*.tgz

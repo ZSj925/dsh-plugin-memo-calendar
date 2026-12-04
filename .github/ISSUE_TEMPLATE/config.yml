@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage & troubleshooting / 使用与排查
+    url: https://github.com/ZSj925/dsh-plugin-memo-calendar#readme
+    about: 安装方法、面板不显示、数据位置等常见问题，请先看 README 的「常见问题」。
+  - name: Security & privacy / 安全与隐私
+    url: https://github.com/ZSj925/dsh-plugin-memo-calendar/issues
+    about: 备忘录只保存在本机；如发现数据泄露或安全问题，请通过 issue 联系维护者并避免公开私人内容。
