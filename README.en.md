@@ -247,8 +247,8 @@ npm test        # repository consistency checks
 
 `test/repo-check.mjs` validates the manifest fields, the 12 routes against the READMEs, the
 locale files, relative documentation links, screenshot PNGs, the CHANGELOG version, and the
-CI wiring. CI (`.github/workflows/ci.yml`) runs the same two commands on pushes to `main` and
-on pull requests.
+CI wiring. CI (`.github/workflows/ci.yml`) runs the same two commands on pushes to `main`, on
+`v*` tags, and on pull requests.
 
 Directory layout:
 

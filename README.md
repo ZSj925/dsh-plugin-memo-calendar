@@ -188,7 +188,7 @@ npm run check   # 两半代码语法检查 + 仓库一致性检查（manifest / 
 npm test        # 仓库一致性检查
 ```
 
-`test/repo-check.mjs` 校验清单字段、12 条路由与 README 的对应、locale、文档相对链接、截图 PNG、CHANGELOG 版本与 CI 配置等。CI（`.github/workflows/ci.yml`）在 push `main` 和 Pull Request 上运行同样的两条命令。
+`test/repo-check.mjs` 校验清单字段、12 条路由与 README 的对应、locale、文档相对链接、截图 PNG、CHANGELOG 版本与 CI 配置等。CI（`.github/workflows/ci.yml`）在 push `main`、`v*` tag 和 Pull Request 上运行同样的两条命令。
 
 目录结构：
 

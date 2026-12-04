@@ -15,7 +15,7 @@ npm run check   # 两半代码语法检查 + 仓库一致性检查
 npm test        # 仓库一致性检查
 ```
 
-两条命令都是零依赖的，不需要 `npm install`。CI（`.github/workflows/ci.yml`）在 push `main` 和 Pull Request 上执行同样的命令。
+两条命令都是零依赖的，不需要 `npm install`。CI（`.github/workflows/ci.yml`）在 push `main`、`v*` tag 和 Pull Request 上执行同样的命令。
 
 ## 目录结构
 
