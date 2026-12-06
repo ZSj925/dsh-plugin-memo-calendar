@@ -8,8 +8,8 @@
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.1-blueviolet.svg)](https://github.com/deepseek-ai)
 
 Turn a month calendar in **DeepSeek Harness (DSH)** into a collection of daily memos:
-pick a day, add memos one at a time, and edit, reorder, move, or delete each of them
-independently. A separate **long-term list** holds memos that have no date. Everything is
+pick a day, add memos one at a time, and edit, reorder, move, complete, or delete each of
+them independently. A separate **long-term list** holds memos that have no date. Everything is
 stored on this machine; the plugin has no build step and no runtime dependencies, its UI
 is bilingual, and it follows the host's light/dark theme.
 
@@ -34,8 +34,8 @@ is bilingual, and it follows the host's light/dark theme.
 - Any number of independent memos per day, added one at a time; click a date to view or
   add memos for that day.
 - Composer at the bottom of the day panel: add with **Add** or press `Ctrl`/`Cmd` + `Enter`.
-- Every memo is saved on its own with an update time; edit or delete it independently at
-  any time.
+- Every memo is saved on its own with an update time; edit, delete, or complete it
+  independently at any time.
 - Calendar cells show the day's memo count and a preview of the latest memo; below the
   calendar you get day/memo totals for the month and for all dates.
 - Today is marked with a tinted cell, a subtle ring, and a small dot beside the date, while
@@ -45,6 +45,9 @@ is bilingual, and it follows the host's light/dark theme.
 
 - **Edit**: click **Edit** to modify in place; `Ctrl`/`Cmd` + `Enter` saves, `Esc` cancels.
 - **Delete**: click **Delete**, then **Confirm delete**, to avoid accidental removal.
+- **Complete**: every memo has a **Complete** action. One click marks it done and deletes it
+  immediately, with no second confirmation; day counts, previews, summaries, and the
+  long-term tab update at once.
 - **Reorder**: drag the grip handle on the left of a memo to reorder the day's list; the
   new order is saved immediately and survives restarts.
 - **Move to today**: on any day other than today, each memo offers **Move to today**, which
@@ -55,8 +58,8 @@ is bilingual, and it follows the host's light/dark theme.
 
 ### 🗒 Long-term memos
 
-- The **Long-term** tab is an independent list with no dates: add, edit, and delete long-term
-  memos there, or drag the left handle to reorder them; the order is saved.
+- The **Long-term** tab is an independent list with no dates: add, edit, complete, and delete
+  long-term memos there, or drag the left handle to reorder them; the order is saved.
 - Long-term memos live in the top-level `longTerm` array of the data file, independent of
   any date, and do not count toward daily calendar entries.
 - Memos marked long-term by older versions are migrated into this independent list
@@ -111,8 +114,9 @@ selecting it opens the calendar. If the entry is missing, check that
    in the header to switch months and **Today** to jump back.
 3. **Add**: write a memo in the composer at the bottom of the panel, then click **Add** or
    press `Ctrl`/`Cmd` + `Enter`. Add another one right after — each is separate.
-4. **Edit / delete**: every memo has **Edit** and **Delete** actions; deletion needs a second
-   confirmation, and while editing `Ctrl`/`Cmd` + `Enter` saves and `Esc` cancels.
+4. **Edit / complete / delete**: every memo has **Edit**, **Complete**, and **Delete**
+   actions. Deletion needs a second confirmation; **Complete** marks the memo done and
+   deletes it immediately; while editing `Ctrl`/`Cmd` + `Enter` saves and `Esc` cancels.
 5. **Reorder**: drag the grip handle on the left of a memo to reorder the day's list; the
    order is saved when you drop it.
 6. **Move**: on days other than today, each memo has **Move to today**; you can also drag a
@@ -184,7 +188,7 @@ telemetry. All reads and writes are same-origin requests from the Web UI to the 
 
 - Reload the Web UI once after installing; a disabled plugin does not register the entry.
 - Under **Settings → Plugins**, confirm `dsh-plugin-memo-calendar` is enabled and reports
-  version `1.0.0`.
+  version `1.1.0`.
 - Confirm the DSH version is supported (verified baseline `0.2.2-rc.1`); restart DSH if
   necessary and refresh the page.
 
@@ -205,15 +209,16 @@ restart DSH and refresh.
 ### Why does the data file say `"version": 4`?
 
 That is the **data format version** of entries.json, not the plugin version. The plugin uses
-it to normalize older data on read; 1.0.0 did not change the data format, so it stays at
-`4`, and updating the plugin does not touch your memos.
+it to normalize older data on read; 1.0.0 and 1.1.0 did not change the data format, so it
+stays at `4`, and updating the plugin does not touch your memos.
 
 ### What is the difference between the plugin version and the data version?
 
-The plugin version (`1.0.0` in `package.json` / GitHub Releases) is the release version;
-1.0.0 is the first public release. The data version (`"version": 4` inside entries.json) is
-the storage format version. The two evolve independently: `version` only increases when the
-data format changes, and the plugin then migrates old data automatically on read.
+The plugin version (`1.1.0` in `package.json` / GitHub Releases) is the release version:
+`1.0.0` was the first public release, and `1.1.0` adds the one-click **Complete** action.
+The data version (`"version": 4` inside entries.json) is the storage format version. The
+two evolve independently: `version` only increases when the data format changes, and the
+plugin then migrates old data automatically on read.
 
 ### Why is there no cloud sync / multi-device sync?
 

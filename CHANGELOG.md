@@ -5,6 +5,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-06
+
+Adds a one-click **Complete** action that immediately deletes the finished memo.
+
+### Added
+
+- A **Complete** (完成) action on every daily memo card and every long-term memo card, next to
+  the existing **Edit** and **Delete** actions. One click marks the memo complete and removes
+  it from the list immediately — no second confirmation — and the deletion is persisted
+  through the existing `delete` / `longterm/delete` routes, so it survives a page reload.
+- A short success notice after completing (`已完成，备忘录已删除` /
+  `Completed — memo deleted`), a busy label while the request is in flight (`完成中…` /
+  `Completing…`), and updated day counts, latest-memo previews, and month/total summaries as
+  soon as the memo is gone.
+- Localized strings for the new action in both the Simplified Chinese and English dictionaries.
+
+### Notes
+
+- **No HTTP surface change.** Completion reuses the existing delete routes; the route count
+  stays at 12.
+- **Data schema stays at version 4.** No migration or data-file change is needed.
+- The existing add, edit, delete (with its two-step confirmation), drag reorder, move, clear
+  day, calendar display, and long-term behaviors are unchanged.
+- Verified against DSH `0.2.2-rc.1` (Desktop / Web GUI).
+
 ## [1.0.0] - 2026-12-04
 
 First public release of the DSH memo calendar plugin, installable from GitHub as
