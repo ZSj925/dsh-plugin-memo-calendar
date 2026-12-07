@@ -50,8 +50,6 @@ is bilingual, and it follows the host's light/dark theme.
   long-term tab update at once.
 - **Reorder**: drag the grip handle on the left of a memo to reorder the day's list; the
   new order is saved immediately and survives restarts.
-- **Move to today**: on any day other than today, each memo offers **Move to today**, which
-  appends it to today's list.
 - **Drop on another day**: drag a memo by its handle onto another calendar day to move it
   to that date.
 - **Clear day**: needs a second confirmation; the day is then removed from the calendar.
@@ -119,8 +117,7 @@ selecting it opens the calendar. If the entry is missing, check that
    deletes it immediately; while editing `Ctrl`/`Cmd` + `Enter` saves and `Esc` cancels.
 5. **Reorder**: drag the grip handle on the left of a memo to reorder the day's list; the
    order is saved when you drop it.
-6. **Move**: on days other than today, each memo has **Move to today**; you can also drag a
-   memo by its handle onto another calendar day.
+6. **Move**: drag a memo by its handle onto another calendar day to move it to that date.
 7. **Clear a day**: click **Clear day** in the top-right corner, then confirm.
 8. **Long-term memos**: switch to the **Long-term** tab and add entries with no date; drag
    reordering there is saved as well.
