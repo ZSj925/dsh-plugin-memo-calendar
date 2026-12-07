@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-07
+
+Removes the **Move to today** (移至今天) action.
+
+### Removed
+
+- The per-memo **Move to today** button that appended a memo from another date to today's
+  list, together with its two UI strings (`moveToToday`, `moving`) in both the Simplified
+  Chinese and English dictionaries, its button-only callback, and the `.dcm-text-btn.is-move`
+  style. Dragging a memo onto a day in the calendar still moves it to that date, so
+  `moveMemoToDate`, the `movedToToday` / `movedToDate` notices, `movingId`, and the
+  `/dsh-memo/api/move` route are unchanged.
+
+### Notes
+
+- **No HTTP surface change.** The route count stays at 12.
+- **Data schema stays at version 4.** No migration is needed.
+- Add, edit, complete, delete (with its two-step confirmation), drag reorder, drag to another
+  day, clear day, calendar display, and long-term behaviors are unchanged.
+
 ## [1.1.0] - 2026-12-06
 
 Adds a one-click **Complete** action that immediately deletes the finished memo.
