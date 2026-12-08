@@ -36,7 +36,7 @@
 
 - **编辑**：点「编辑」原地修改，`Ctrl`/`Cmd` + `Enter` 保存，`Esc` 取消。
 - **删除**：点「删除」后需再点「确认删除」，避免误删。
-- **完成**：每条备忘录都有「完成」按钮，点一下即标记完成并自动删除，无需二次确认；日期的条数、最新预览与统计随即更新，长期清单里的条目也同样适用。
+- **完成**：每条备忘录都有「完成」按钮，点一下即标记完成并自动删除，无需二次确认；完成后 8 秒内提示条上会出现「撤销」，点它可按原 id、原时间和原位置恢复这条备忘录。日期的条数、最新预览与统计随即更新，长期清单里的条目也同样适用。
 - **拖动排序**：拖动每条备忘录左侧的手柄即可调整当天顺序，松手立即保存，重启后仍然保留。
 - **拖到其他日期**：按住手柄把备忘录拖到月历上的其他日期，松手即移动到目标日期。
 - **清空本日**：需要二次确认；清空后这一天会从月历中移除。
@@ -84,7 +84,7 @@ dsh plugin add link:/absolute/path/to/dsh-plugin-memo-calendar
 1. **打开面板**：安装后刷新 Web UI，在侧边栏面板列表点「备忘录」（日历图标）；面板默认选中今天。
 2. **选日期**：点月历上的任意一天查看当天备忘录；用标题栏两侧的箭头切换月份，点「今天」回到今天。
 3. **添加**：在右侧底部输入框写一条，点「添加」或按 `Ctrl`/`Cmd` + `Enter`。写完一条可以接着写下一条。
-4. **编辑 / 删除 / 完成**：每条备忘录下方有「编辑」「完成」与「删除」；删除需要二次确认，点「完成」会把这条标记完成并直接删除，编辑时 `Ctrl`/`Cmd` + `Enter` 保存、`Esc` 取消。
+4. **编辑 / 删除 / 完成**：每条备忘录下方有「编辑」「完成」与「删除」；删除需要二次确认，点「完成」会把这条标记完成并直接删除——**点错了就在 8 秒内点提示条上的「撤销」**，备忘录会按原样回到列表；编辑时 `Ctrl`/`Cmd` + `Enter` 保存、`Esc` 取消。
 5. **排序**：拖动每条左侧的手柄调整当天顺序，松手即保存。
 6. **移动**：按住手柄把备忘录拖到月历上的其他日期，松手即移动到目标日期。
 7. **清空一天**：点右上角「清空本日」，再点一次「确认清空」。
@@ -144,7 +144,7 @@ dsh plugin add link:/absolute/path/to/dsh-plugin-memo-calendar
 ### 侧边栏里没有「备忘录」图标？
 
 - 安装后刷新一次 Web UI；插件未启用时不会出现入口。
-- 在「设置 → 插件」中确认 `dsh-plugin-memo-calendar` 已启用，并确认版本为 `1.1.0`。
+- 在「设置 → 插件」中确认 `dsh-plugin-memo-calendar` 已启用，并确认版本为 `1.1.2`。
 - 确认 DSH 版本符合要求（验证基线 `0.2.2-rc.1`），必要时重启 DSH 后再刷新。
 
 如果面板能打开但提示「本地存储服务没有响应」，说明宿主半侧的路由没有加载：确认插件已启用、DSH 版本兼容后，重启 DSH 再刷新。
@@ -157,11 +157,11 @@ dsh plugin add link:/absolute/path/to/dsh-plugin-memo-calendar
 
 ### 为什么数据文件里写的是 `"version": 4`？
 
-这是 entries.json 的**数据格式版本**，不是插件版本。插件在读取时按它规范化旧数据；1.0.0 与 1.1.0 都没有改变数据格式，所以沿用 `4`——升级插件不会动你的备忘录。
+这是 entries.json 的**数据格式版本**，不是插件版本。插件在读取时按它规范化旧数据；1.0.0、1.1.0 与 1.1.2 都没有改变数据格式，所以沿用 `4`——升级插件不会动你的备忘录。
 
 ### 插件版本和数据版本有什么区别？
 
-插件版本（`package.json` / GitHub Release 中的 `1.1.0`）是发布版本：`1.0.0` 是第一个公开版本，`1.1.0` 增加了「完成」一键删除操作；数据版本（entries.json 中的 `"version": 4`）是存储格式版本。两者独立演进：只有数据格式变化时 `version` 才会增加，并由插件在读取时自动迁移。
+插件版本（`package.json` / GitHub Release 中的 `1.1.2`）是发布版本：`1.0.0` 是第一个公开版本，`1.1.0` 增加了「完成」一键删除，`1.1.2` 为「完成」补上了撤销；数据版本（entries.json 中的 `"version": 4`）是存储格式版本。两者独立演进：只有数据格式变化时 `version` 才会增加，并由插件在读取时自动迁移。
 
 ### 为什么不支持云同步 / 多设备同步？
 
@@ -214,9 +214,9 @@ dsh-plugin-memo-calendar/
 ## 🔌 对外接口
 
 <details>
-<summary>12 条同源 JSON 路由（点击展开）</summary>
+<summary>14 条同源 JSON 路由（点击展开）</summary>
 
-宿主注册 12 条同源 JSON 路由，都在 `/dsh-memo/api/` 下，仅接受来自 DSH Web UI 的同源请求：
+宿主注册 14 条同源 JSON 路由，都在 `/dsh-memo/api/` 下，仅接受来自 DSH Web UI 的同源请求：
 
 | 方法 | 路径 | 请求体 | 返回（主要字段） |
 | --- | --- | --- | --- |
@@ -231,6 +231,8 @@ dsh-plugin-memo-calendar/
 | POST | `/dsh-memo/api/longterm/update` | `{ id, text }` | `{ item, longTerm, longTermMemos }` |
 | POST | `/dsh-memo/api/longterm/delete` | `{ id }` | `{ ok, removed, longTerm, longTermMemos }` |
 | POST | `/dsh-memo/api/longterm/reorder` | `{ ids }` | `{ longTerm, longTermMemos }` |
+| POST | `/dsh-memo/api/restore` | `{ date, item, index }` | `{ item, items, days, memos }` |
+| POST | `/dsh-memo/api/longterm/restore` | `{ item, index }` | `{ item, longTerm, longTermMemos }` |
 | POST | `/dsh-memo/api/clear` | `{ date }` | `{ ok, removed, days, memos }` |
 
 日期使用本地日历日期，格式为 `YYYY-MM-DD`。路由会拒绝显式跨站请求（`Sec-Fetch-Site: cross-site`）以及 `Origin` 与 `Host` 不匹配的请求。`days` 为有备忘录的天数，`memos` 为按日期保存的备忘录与长期备忘录的总条数，`longTermMemos` 单独给出长期条数；`ping` 的 `dataFile` 是数据文件名（不含目录）。
