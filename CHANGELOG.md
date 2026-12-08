@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-08
+
+Adds **Undo** to the one-click **Complete** action.
+
+### Added
+
+- Completing a memo now offers **撤销 / Undo** in the success notice for 8 seconds. Undoing
+  restores the memo with its original id, text, timestamps, and position in the day's list
+  (or in the long-term list), so nothing about the memo changes.
+- Two same-origin routes back this: `POST /dsh-memo/api/restore` (`{ date, item, index }`)
+  and `POST /dsh-memo/api/longterm/restore` (`{ item, index }`). Restoring a memo that is
+  already back returns `409`, and the UI treats that as success instead of duplicating it.
+- The undo offer is cleared when the day or the tab changes, and the notice expires after the
+  window with a "the undo window has passed" message.
+
+### Notes
+
+- **HTTP surface grows from 12 to 14 routes.** `test/repo-check.mjs` and both READMEs are
+  updated accordingly.
+- **Data schema stays at version 4.** No migration is needed; the data file is unchanged.
+- Completing still deletes immediately through the existing `delete` / `longterm/delete`
+  routes. Add, edit, delete (with its two-step confirmation), drag reorder, drag to another
+  day, clear day, calendar display, and long-term behaviors are unchanged.
+
 ## [1.1.1] - 2026-12-07
 
 Removes the **Move to today** (移至今天) action.

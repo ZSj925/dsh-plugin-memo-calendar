@@ -47,7 +47,8 @@ is bilingual, and it follows the host's light/dark theme.
 - **Delete**: click **Delete**, then **Confirm delete**, to avoid accidental removal.
 - **Complete**: every memo has a **Complete** action. One click marks it done and deletes it
   immediately, with no second confirmation; day counts, previews, summaries, and the
-  long-term tab update at once.
+  long-term tab update at once. For 8 seconds the notice offers **Undo**, which restores the
+  memo with its original id, timestamps, and list position.
 - **Reorder**: drag the grip handle on the left of a memo to reorder the day's list; the
   new order is saved immediately and survives restarts.
 - **Drop on another day**: drag a memo by its handle onto another calendar day to move it
@@ -114,7 +115,9 @@ selecting it opens the calendar. If the entry is missing, check that
    press `Ctrl`/`Cmd` + `Enter`. Add another one right after — each is separate.
 4. **Edit / complete / delete**: every memo has **Edit**, **Complete**, and **Delete**
    actions. Deletion needs a second confirmation; **Complete** marks the memo done and
-   deletes it immediately; while editing `Ctrl`/`Cmd` + `Enter` saves and `Esc` cancels.
+   deletes it immediately — **clicked by mistake? hit Undo in the notice within 8 seconds**
+   and the memo comes back as it was; while editing `Ctrl`/`Cmd` + `Enter` saves and
+   `Esc` cancels.
 5. **Reorder**: drag the grip handle on the left of a memo to reorder the day's list; the
    order is saved when you drop it.
 6. **Move**: drag a memo by its handle onto another calendar day to move it to that date.
@@ -185,7 +188,7 @@ telemetry. All reads and writes are same-origin requests from the Web UI to the 
 
 - Reload the Web UI once after installing; a disabled plugin does not register the entry.
 - Under **Settings → Plugins**, confirm `dsh-plugin-memo-calendar` is enabled and reports
-  version `1.1.0`.
+  version `1.1.2`.
 - Confirm the DSH version is supported (verified baseline `0.2.2-rc.1`); restart DSH if
   necessary and refresh the page.
 
@@ -206,14 +209,14 @@ restart DSH and refresh.
 ### Why does the data file say `"version": 4`?
 
 That is the **data format version** of entries.json, not the plugin version. The plugin uses
-it to normalize older data on read; 1.0.0 and 1.1.0 did not change the data format, so it
-stays at `4`, and updating the plugin does not touch your memos.
+it to normalize older data on read; 1.0.0, 1.1.0, and 1.1.2 did not change the data format,
+so it stays at `4`, and updating the plugin does not touch your memos.
 
 ### What is the difference between the plugin version and the data version?
 
-The plugin version (`1.1.0` in `package.json` / GitHub Releases) is the release version:
-`1.0.0` was the first public release, and `1.1.0` adds the one-click **Complete** action.
-The data version (`"version": 4` inside entries.json) is the storage format version. The
+The plugin version (`1.1.2` in `package.json` / GitHub Releases) is the release version:
+`1.0.0` was the first public release, `1.1.0` added the one-click **Complete** action, and
+`1.1.2` adds **Undo** for it. The data version (`"version": 4` inside entries.json) is the storage format version. The
 two evolve independently: `version` only increases when the data format changes, and the
 plugin then migrates old data automatically on read.
 
@@ -277,9 +280,9 @@ sending changes.
 ## 🔌 HTTP surface
 
 <details>
-<summary>12 same-origin JSON routes (click to expand)</summary>
+<summary>14 same-origin JSON routes (click to expand)</summary>
 
-The host registers 12 same-origin JSON routes under `/dsh-memo/api/`, accepting only
+The host registers 14 same-origin JSON routes under `/dsh-memo/api/`, accepting only
 same-origin requests from the DSH Web UI:
 
 | Method | Path | Body | Result (key fields) |
@@ -295,6 +298,8 @@ same-origin requests from the DSH Web UI:
 | POST | `/dsh-memo/api/longterm/update` | `{ id, text }` | `{ item, longTerm, longTermMemos }` |
 | POST | `/dsh-memo/api/longterm/delete` | `{ id }` | `{ ok, removed, longTerm, longTermMemos }` |
 | POST | `/dsh-memo/api/longterm/reorder` | `{ ids }` | `{ longTerm, longTermMemos }` |
+| POST | `/dsh-memo/api/restore` | `{ date, item, index }` | `{ item, items, days, memos }` |
+| POST | `/dsh-memo/api/longterm/restore` | `{ item, index }` | `{ item, longTerm, longTermMemos }` |
 | POST | `/dsh-memo/api/clear` | `{ date }` | `{ ok, removed, days, memos }` |
 
 Dates are local calendar dates in `YYYY-MM-DD` form. Routes refuse explicit cross-site

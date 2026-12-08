@@ -116,8 +116,12 @@ check('bundle patch inserts the memo-calendar row', () => {
 check('host half registers the documented HTTP routes', () => {
   const host = readText('lib/index.js')
   const routes = [...host.matchAll(/on\('(GET|POST)',\s*'([^']+)'/g)].map((match) => match[2])
-  assert(routes.length === 12, `expected 12 registered routes, found ${routes.length}`)
+  assert(routes.length === 14, `expected 14 registered routes, found ${routes.length}`)
   assert(routes.includes('ping') && routes.includes('list'), 'ping/list routes are missing')
+  assert(
+    routes.includes('restore') && routes.includes('longterm/restore'),
+    'restore routes are missing (undo a completion)',
+  )
   const readmeZh = readText('README.md')
   const readmeEn = readText('README.en.md')
   for (const route of routes) {
